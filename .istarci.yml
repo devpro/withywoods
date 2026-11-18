@@ -7,8 +7,14 @@ runner:
     "markup-lint*": ghcr.io/devpro/debian-node:latest
     # The Playwright tests of the Blazor sample need the system libraries of Chromium, which only this image carries.
     "code-quality*": ghcr.io/devpro/ubuntu-dotnet-playwright:latest
+    dotnet_quality: ghcr.io/devpro/ubuntu-dotnet-playwright:latest
   # The analysis runs against the SonarQube IstarCI starts on this machine, with a token made there.
   sonarqube: true
+
+workflow:
+  # The Azure pipeline reads its templates from GitHub with a service connection, which a local run reads from this clone.
+  projects:
+    devpro/azure-pipeline-templates: /home/bertrand/repos/azure-pipelines-templates
 
 # Repository variables the pipeline reads, which a local run otherwise gets as placeholders.
 vars:
