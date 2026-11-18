@@ -12,6 +12,9 @@ runner:
   sonarqube: true
 
 workflow:
+  # The Azure pipeline definition names this file, which is not azure-pipelines.yml.
+  files:
+    azure: [.azure/pipelines/ci.yml]
   # The Azure pipeline reads its templates from GitHub with a service connection, which a local run reads from this clone.
   projects:
     devpro/azure-pipeline-templates: /home/bertrand/repos/azure-pipelines-templates
