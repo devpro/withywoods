@@ -17,7 +17,7 @@ workflow:
     azure: [.azure/pipelines/ci.yml]
   # The Azure pipeline reads its templates from GitHub with a service connection, which a local run reads from this clone.
   projects:
-    devpro/azure-pipeline-templates: /home/bertrand/repos/azure-pipelines-templates
+    devpro/azure-pipeline-templates: /home/bertrand/repos/azure-pipeline-templates
 
 # Repository variables the pipeline reads, which a local run otherwise gets as placeholders.
 vars:
