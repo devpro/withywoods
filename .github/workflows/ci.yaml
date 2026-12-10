@@ -25,19 +25,17 @@ permissions:
 jobs:
   markup-lint:
     name: Markup
-    uses: devpro/github-workflow-parts/.github/workflows/reusable-markup-lint.yml@3383097f9def1240f0da277934cd3b8af5e88a9b
+    uses: devpro/github-workflow-parts/.github/workflows/reusable-markup-lint.yml@cab5721c896a7929bb84381a391df161e70facc9
 
   git-check:
     name: Git
-    uses: devpro/github-workflow-parts/.github/workflows/reusable-git-check.yml@3383097f9def1240f0da277934cd3b8af5e88a9b
-    with:
-      workflow-parts-version: 3383097f9def1240f0da277934cd3b8af5e88a9b
+    uses: devpro/github-workflow-parts/.github/workflows/reusable-git-check.yml@cab5721c896a7929bb84381a391df161e70facc9
 
   code-quality:
     name: Code
     needs: git-check
     if: needs.git-check.outputs.changed == 'true' || (github.event_name == 'workflow_dispatch' && inputs.run-code-quality)
-    uses: devpro/github-workflow-parts/.github/workflows/reusable-dotnet-quality.yml@3383097f9def1240f0da277934cd3b8af5e88a9b
+    uses: devpro/github-workflow-parts/.github/workflows/reusable-dotnet-quality.yml@cab5721c896a7929bb84381a391df161e70facc9
     with:
       custom-commands: |
         dotnet build --no-restore --configuration Debug test/DemoBlazorWebApp.PlaywrightTests
@@ -49,7 +47,6 @@ jobs:
       sonar-organization: ${{ vars.SONAR_ORG }}
       sonar-project-key: ${{ vars.SONAR_PROJECT_KEY }}
       sonar-project-name: Withywoods
-      workflow-parts-version: 3383097f9def1240f0da277934cd3b8af5e88a9b
     secrets:
       fossa-api-key: ${{ secrets.FOSSA_API_KEY }}
       sonar-token: ${{ secrets.SONAR_TOKEN }}
