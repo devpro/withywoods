@@ -5,13 +5,15 @@ using AwesomeAssertions;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Withywoods.Twohire.Client.Repositories;
+using Xunit;
 
 namespace Withywoods.Twohire.Client.IntegrationTests.Resources;
 
 public class TokenRepositoryIntegrationTest : RepositoryIntegrationTestBase
 {
-    // TODO: enable it
-    // [Fact]
+    [Fact(Skip = "needs the Twohire__Sandbox__* variables",
+        SkipUnless = nameof(TwoHireRestApiConfiguration.IsDefined),
+        SkipType = typeof(TwoHireRestApiConfiguration))]
     public async Task TokenRepositorySandboxCreateAsync_ReturnToken()
     {
         // Arrange

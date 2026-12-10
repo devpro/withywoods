@@ -5,15 +5,23 @@ using AwesomeAssertions;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Withywoods.Twohire.Abstractions.Providers;
-using Withywoods.Twohire.Abstractions.Repositories;
 using Withywoods.Twohire.Client.Repositories;
+using Xunit;
 
 namespace Withywoods.Twohire.Client.IntegrationTests.Resources;
 
 public class PersonalVehicleRepositoryIntegrationTest : RepositoryIntegrationTestBase
 {
-    // TODO: enable it
-    // [Fact]
+    // checks the client registration offline, while the sandbox tests below wait for credentials
+    [Fact]
+    public void BuildRepository_WithClientRegistered_ReturnsRepository()
+    {
+        BuildRepository().Should().NotBeNull();
+    }
+
+    [Fact(Skip = "needs the Twohire__Sandbox__* variables",
+        SkipUnless = nameof(TwoHireRestApiConfiguration.IsDefined),
+        SkipType = typeof(TwoHireRestApiConfiguration))]
     public async Task PersonalVehicleRepositorySandboxFindAllAsync_ReturnToken()
     {
         // Arrange
@@ -29,7 +37,7 @@ public class PersonalVehicleRepositoryIntegrationTest : RepositoryIntegrationTes
         output.Data.Should().NotBeEmpty();
     }
 
-    private IPersonalVehicleRepository BuildRepository()
+    private PersonalVehicleRepository BuildRepository()
     {
         var logger = ServiceProvider.GetService<ILogger<PersonalVehicleRepository>>() ?? throw new NullReferenceException();
         var httpClientFactory = ServiceProvider.GetService<IHttpClientFactory>() ?? throw new NullReferenceException();

@@ -4,6 +4,11 @@ namespace Withywoods.Hubspot.Client.IntegrationTests;
 
 public class HubspotClientConfiguration(string environmentName) : IHubspotClientConfiguration
 {
+    // runs the sandbox tests only where their variables are set, as a CI run holds none
+    public static bool IsDefined =>
+        Environment.GetEnvironmentVariable(
+            $"Hubspot__{Environment.GetEnvironmentVariable("Environment") ?? "Sandbox"}__BaseUrl") is not null;
+
     public string HttpClientName => "Hubspot";
 
     public bool UseOAuth { get; init; }

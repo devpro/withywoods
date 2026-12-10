@@ -8,7 +8,6 @@ using Bogus;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Withywoods.Yanport.Abstractions.Models;
-using Withywoods.Yanport.Abstractions.Repositories;
 using Withywoods.Yanport.Client.Repositories;
 using Xunit;
 
@@ -46,7 +45,7 @@ public class PropertyRepositoryTest : RepositoryTestBase
         output.Count.Should().Be(resultModel.Hits.Count);
     }
 
-    private IPropertyRepository BuildRepository(HttpResponseMessage httpResponseMessage, HttpMethod httpMethod, string absoluteUri)
+    private PropertyRepository BuildRepository(HttpResponseMessage httpResponseMessage, HttpMethod httpMethod, string absoluteUri)
     {
         var logger = ServiceProvider.GetService<ILogger<PropertyRepository>>() ?? throw new NullReferenceException(nameof(PropertyRepository));
         var httpClientFactoryMock = BuildHttpClientFactory(httpResponseMessage, httpMethod, Configuration.HttpClientName, absoluteUri);

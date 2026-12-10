@@ -5,15 +5,23 @@ using System.Threading.Tasks;
 using AwesomeAssertions;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using Withywoods.Yanport.Abstractions.Repositories;
 using Withywoods.Yanport.Client.Repositories;
+using Xunit;
 
 namespace Withywoods.Yanport.Client.IntegrationTests.Resources
 {
     public class PropertyRepositoryIntegrationTest : RepositoryIntegrationTestBase
     {
-        // TODO: enable it
-        // [Fact]
+        // checks the client registration offline, while the sandbox tests below wait for credentials
+        [Fact]
+        public void BuildRepository_WithClientRegistered_ReturnsRepository()
+        {
+            BuildRepository().Should().NotBeNull();
+        }
+
+        [Fact(Skip = "needs the Yanport__Sandbox__* variables",
+            SkipUnless = nameof(YanportClientConfiguration.IsDefined),
+            SkipType = typeof(YanportClientConfiguration))]
         public async Task PropertyRepositorySandboxFindAllAsync_ReturnToken()
         {
             // Arrange
@@ -26,8 +34,9 @@ namespace Withywoods.Yanport.Client.IntegrationTests.Resources
             output.Should().NotBeNullOrEmpty();
         }
 
-        // TODO: enable it
-        // [Fact]
+        [Fact(Skip = "needs the Yanport__Sandbox__* variables",
+            SkipUnless = nameof(YanportClientConfiguration.IsDefined),
+            SkipType = typeof(YanportClientConfiguration))]
         public async Task RentalRouenPropertyRepositorySandboxFindAllAsync_ReturnToken()
         {
             // Arrange
@@ -49,8 +58,9 @@ namespace Withywoods.Yanport.Client.IntegrationTests.Resources
             csv.Should().NotBeNullOrEmpty();
         }
 
-        // TODO: enable it
-        // [Fact]
+        [Fact(Skip = "needs the Yanport__Sandbox__* variables",
+            SkipUnless = nameof(YanportClientConfiguration.IsDefined),
+            SkipType = typeof(YanportClientConfiguration))]
         public async Task RentalAnnecyPropertyRepositorySandboxFindAllAsync_ReturnToken()
         {
             // Arrange
@@ -72,7 +82,7 @@ namespace Withywoods.Yanport.Client.IntegrationTests.Resources
             csv.Should().NotBeNullOrEmpty();
         }
 
-        private IPropertyRepository BuildRepository()
+        private PropertyRepository BuildRepository()
         {
             var logger = ServiceProvider.GetService<ILogger<PropertyRepository>>() ?? throw new NullReferenceException();
             var httpClientFactory = ServiceProvider.GetService<IHttpClientFactory>() ?? throw new NullReferenceException();

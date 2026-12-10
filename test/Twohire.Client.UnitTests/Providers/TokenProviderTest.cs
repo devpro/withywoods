@@ -4,7 +4,6 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Moq;
 using Withywoods.Twohire.Abstractions.Models;
-using Withywoods.Twohire.Abstractions.Providers;
 using Withywoods.Twohire.Abstractions.Repositories;
 using Withywoods.Twohire.Client.Providers;
 using Xunit;
@@ -28,7 +27,7 @@ public class TokenProviderTest
         output.Should().Be(tokenModel.Value);
     }
 
-    private static ITokenProvider BuildProvider(TokenModel tokenModel)
+    private static TokenProvider BuildProvider(TokenModel tokenModel)
     {
         var services = new ServiceCollection()
             .AddLogging();
