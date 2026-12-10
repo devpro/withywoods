@@ -1,0 +1,44 @@
+version: '3'
+
+tasks:
+
+  default:
+    cmds:
+      - task --list
+
+  build:
+    desc: Build the solution
+    cmds:
+      - dotnet build Withywoods.slnx
+
+  test:
+    desc: Run every test project, the Playwright tests included once its browser is installed
+    cmds:
+      - dotnet test --solution Withywoods.slnx
+
+  # pkg.yaml publishes when Directory.Build.props changes on main,
+  # and nuget.org refuses a version it already holds, so a change meant for release bumps first.
+  dev:bump:
+    desc: Bump VersionPrefix in Directory.Build.props to the next patch version
+    cmds:
+      - |
+        current=$(sed -n -E 's|.*<VersionPrefix>([0-9]+\.[0-9]+\.[0-9]+)</VersionPrefix>.*|\1|p' Directory.Build.props)
+        next="${current%.*}.$(( ${current##*.} + 1 ))"
+        sed -i "s|<VersionPrefix>$current</VersionPrefix>|<VersionPrefix>$next</VersionPrefix>|" Directory.Build.props
+        echo "$current -> $next"
+
+  ci:setup:
+    desc: Register the repository with the IstarCI daemon and gate git push on its runs
+    cmds:
+      - istarci add "{{.ROOT_DIR}}"
+      - istarci install-hook "{{.ROOT_DIR}}"
+
+  ci:
+    desc: Show the IstarCI runs of the recent commits
+    cmds:
+      - istarci status "{{.ROOT_DIR}}"
+
+  ci:logs:
+    desc: Show the output of the last IstarCI run
+    cmds:
+      - istarci logs "{{.ROOT_DIR}}" {{.CLI_ARGS}}
