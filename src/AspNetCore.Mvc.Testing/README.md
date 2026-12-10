@@ -6,3 +6,9 @@
 The `Withywoods.AspNetCore.Mvc.Testing` package provides:
 
 - `KestrelWebAppFactory` class
+
+## Status
+
+This package is no longer maintained, and 2.0.6 is its last version.
+Since .NET 10, `WebApplicationFactory` starts Kestrel with `UseKestrel()` and `StartServer()`,
+and the few lines that read the server address can live in the test project.

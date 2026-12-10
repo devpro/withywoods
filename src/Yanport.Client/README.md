@@ -55,3 +55,7 @@ public async Task GetProperties()
 ## References
 
 - [API Documentation](https://www.yanport.com/data/api/documentation)
+
+## Status
+
+This package is no longer maintained, and 2.0.6 is its last version.

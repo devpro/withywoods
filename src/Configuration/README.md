@@ -6,3 +6,8 @@
 The `Withywoods.Configuration` package provides:
 
 - `TryGetSection` and `TryGetSection<T>` IConfiguration extension methods
+
+## Status
+
+This package is no longer maintained, and 2.0.6 is its last version.
+.NET provides the same check: `configuration.GetRequiredSection(key).Get<T>()`.

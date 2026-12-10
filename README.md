@@ -16,10 +16,14 @@ More technical information are provided in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Did you know? The name _Withywoods_ comes from [Robin Hobb](https://twitter.com/robinhobb) amazing book series.
 
+## Status
+
+Withywoods is no longer maintained, and 2.0.6 is the last version of its packages.
+.NET now covers what they did, and each package README names the replacement.
+
 ## Libraries
 
 - [Withywoods.AspNetCore.Mvc.Testing](src/AspNetCore.Mvc.Testing/README.md)
-- [Withywoods.AutoMapper.MongoDb](src/AutoMapper.MongoDb/README.md)
 - [Withywoods.Configuration](src/Configuration/README.md)
 - [Withywoods.Net.Http](src/Net.Http/README.md)
 - [Withywoods.System](src/System/README.md)

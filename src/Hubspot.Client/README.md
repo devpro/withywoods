@@ -60,3 +60,8 @@ public async Task GetContacts()
 - [adimichele/hubspot-ruby](https://github.com/adimichele/hubspot-ruby)
 - [HubSpot/hubspot-php](https://github.com/HubSpot/hubspot-php)
 - [hubspot-net/HubSpot.NET](https://github.com/hubspot-net/HubSpot.NET): outdated .NET client, not compatible with dependency injection and not using .NET best practices
+
+## Status
+
+This package is no longer maintained, and 2.0.6 is its last version.
+It authenticates with a HubSpot API key, which HubSpot retired in 2022.

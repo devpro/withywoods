@@ -51,3 +51,7 @@ public async Task GetVehicles()
     var vehicles = await _personalVehicleRepository.FindAllAsync();
 }
 ```
+
+## Status
+
+This package is no longer maintained, and 2.0.6 is its last version.
